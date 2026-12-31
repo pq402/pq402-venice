@@ -2,7 +2,7 @@
 
 An agent can use the Venice API with a wallet instead of an API key. Venice's guides show this with USDC on Base. This recipe does it with a Solana wallet, and deals with the hard case: a payment was sent, and no answer came.
 
-**Before you start:** no payment has been made with real money yet. The top-up was tested offline. Venice's own server accepted the sign-in from an empty wallet on 2026-12-31. The `@pq402xyz/sdk` package is beta and unaudited. The payments are ordinary Ed25519 transactions. This recipe is independent and not endorsed by Venice AI.
+**Before you start:** this has been used with real money once. On 2026-12-31 one top-up of 5 USDC on Solana Mainnet was credited by Venice. The failures below were tested only offline. The `@pq402xyz/sdk` package is beta and unaudited. The payments are ordinary Ed25519 transactions. This recipe is independent and not endorsed by Venice AI.
 
 ## 1. Read the terms
 

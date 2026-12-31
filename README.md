@@ -4,7 +4,7 @@ Lets an AI agent buy answers from the [Venice API](https://docs.venice.ai) with 
 
 This is an independent community project. It isn't made or endorsed by Venice AI.
 
-**Read this first.** No payment has been made with real money yet. The top-up was tested only against a local stand-in for Venice and an offline Solana chain. The sign-in works: on 2026-12-31 Venice's own server accepted it from an empty wallet. [`@pq402xyz/sdk`](https://www.npmjs.com/package/@pq402xyz/sdk) is beta software without an independent security audit. The payments are ordinary Ed25519 transactions, and nothing about them is post-quantum.
+**Read this first.** It has been used with real money once. On 2026-12-31 it topped up Venice with 5 USDC on Solana Mainnet, Venice credited the balance, and one question was paid from it. Everything else, including every failure below, was tested only against a local stand-in for Venice and an offline Solana chain. [`@pq402xyz/sdk`](https://www.npmjs.com/package/@pq402xyz/sdk) is beta software without an independent security audit. The payments are ordinary Ed25519 transactions, and nothing about them is post-quantum.
 
 ## Try it without money
 
@@ -81,6 +81,6 @@ It reads the key file, writes the spent file, and talks to `api.venice.ai` and y
 
 ## How it was tested
 
-29 tests, offline. The terms are a saved answer of Venice's API, with a throwaway fee payer. Venice's side is a stand-in written from its API description, and the official `@x402/svm` facilitator settles each payment on LiteSVM. So the tests show that this follows the published formats. They don't show that Venice's own server accepts the payment. Only the sign-in and the balance request were tried there, once, with an empty wallet.
+29 tests, offline. The terms are a saved answer of Venice's API, with a throwaway fee payer. Venice's side is a stand-in written from its API description, and the official `@x402/svm` facilitator settles each payment on LiteSVM. So the tests show that this follows the published formats. Against Venice's own server there was one run, on 2026-12-31: sign-in, one top-up of 5 USDC on Solana Mainnet, and one question. A lost answer, `--resend` and refused terms were never tried there.
 
 MIT license.
