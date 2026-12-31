@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { createVeniceBuyer } from "./venice.js";
 
 /** Real money. The limits come from the person who starts it, and the question is all that an agent adds. */
-const { SOLANA_KEY_FILE, SOLANA_RPC_URL, MAX_TOP_UP_USDC, MAX_TOTAL_USDC, SPENT_FILE = "spent.json", VENICE_MODEL = "nvidia-nemotron-3-nano-30b-a3b" } = process.env;
+const { SOLANA_KEY_FILE, SOLANA_RPC_URL, MAX_TOP_UP_USDC, MAX_TOTAL_USDC, SPENT_FILE = "spent.json", VENICE_MODEL = "google-gemma-3-27b-it" } = process.env;
 
 function usdc(name: string, text: string | undefined): bigint {
   const [, whole, rest = ""] = /^(\d{1,6})(?:\.(\d{1,6}))?$/.exec(text ?? "") ?? [];
