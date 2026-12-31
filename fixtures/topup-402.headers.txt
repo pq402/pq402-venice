@@ -1,0 +1,20 @@
+HTTP/2 402 
+date: Thu, 31 Dec 2026 08:28:33 GMT
+content-type: application/json; charset=utf-8
+content-length: 646
+content-security-policy: default-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+access-control-allow-origin: *
+access-control-expose-headers: *
+cache-control: no-store, no-cache, private, must-revalidate
+cdn-cache-control: no-store
+payment-required: eyJ4NDAyVmVyc2lvbiI6MiwiYWNjZXB0cyI6W3sic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiI1MDAwMDAwIiwiYXNzZXQiOiIweDgzMzU4OWZjZDZlZGI2ZTA4ZjRjN2MzMmQ0ZjcxYjU0YmRhMDI5MTMiLCJwYXlUbyI6IjB4MjY3MGI5MjJlZjM3YzdkZjQ3MTU4NzI1YzBjYzQwN2I1MzgyMjkzZiIsIm1heFRpbWVvdXRTZWNvbmRzIjozMDAsImV4dHJhIjp7Im5hbWUiOiJVU0QgQ29pbiIsInZlcnNpb24iOiIyIn19LHsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoic29sYW5hOjVleWt0NFVzRnY4UDhOSmRUUkVwWTF2enFLcVpLdmRwIiwiYW1vdW50IjoiNTAwMDAwMCIsImFzc2V0IjoiRVBqRldkZDVBdWZxU1NxZU0ycU4xeHp5YmFwQzhHNHdFR0drWnd5VER0MXYiLCJwYXlUbyI6IjhxVUwyM2FTajdtRFdkb0xNWEdIRnZuVkNUOXdkN2pYY3lzaWVrcm9BREVMIiwibWF4VGltZW91dFNlY29uZHMiOjMwMCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIiLCJmZWVQYXllciI6IkJGSzlUTEMzZWRiMTNLNnY0WXlIM0R3UGI1RFNVcGtXdmI3WG5xQ0w5YjRGIn19XX0=
+etag: W/"286-mmJ6euD0nQ2bI9RtllQw3xoOyoY"
+vary: Accept-Encoding
+server: cloudflare
+cf-cache-status: DYNAMIC
+permissions-policy: geolocation=(), camera=()
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+x-content-type-options: nosniff
+referrer-policy: strict-origin
+x-frame-options: SAMEORIGIN
+

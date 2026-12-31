@@ -1,0 +1,31 @@
+{
+  "name": "pq402-venice",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lets an AI agent buy answers from the Venice API with USDC on Solana, under a limit that the agent can't raise.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20.19.0" },
+  "scripts": {
+    "ask": "tsx src/cli.ts",
+    "demo": "tsx test/demo.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@pq402xyz/sdk": "0.12.0"
+  },
+  "devDependencies": {
+    "@noble/curves": "2.5.2",
+    "@solana-program/token": "0.16.0",
+    "@solana/kit": "8.7.0",
+    "@types/node": "22.20.8",
+    "@x402/core": "2.35.0",
+    "@x402/svm": "2.35.0",
+    "ajv": "8.21.0",
+    "litesvm": "1.6.5",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

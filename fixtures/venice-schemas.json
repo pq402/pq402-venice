@@ -1,0 +1,685 @@
+{
+ "source": "Venice API description, version 20261230.095915",
+ "topUp200": {
+  "type": "object",
+  "properties": {
+   "success": {
+    "type": "boolean",
+    "enum": [
+     true
+    ]
+   },
+   "data": {
+    "type": "object",
+    "properties": {
+     "walletAddress": {
+      "type": "string"
+     },
+     "amountCredited": {
+      "type": "number"
+     },
+     "newBalance": {
+      "type": "number"
+     },
+     "paymentId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "walletAddress",
+     "amountCredited",
+     "newBalance",
+     "paymentId"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "required": [
+   "success",
+   "data"
+  ],
+  "additionalProperties": false
+ },
+ "topUp402": {
+  "type": "object",
+  "properties": {
+   "x402Version": {
+    "type": "number"
+   },
+   "accepts": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "scheme": {
+       "type": "string",
+       "enum": [
+        "exact"
+       ]
+      },
+      "network": {
+       "type": "string"
+      },
+      "amount": {
+       "type": "string"
+      },
+      "asset": {
+       "type": "string"
+      },
+      "payTo": {
+       "type": "string"
+      },
+      "maxTimeoutSeconds": {
+       "type": "number"
+      },
+      "extra": {
+       "type": "object",
+       "properties": {}
+      }
+     },
+     "required": [
+      "scheme",
+      "network",
+      "amount",
+      "asset",
+      "payTo",
+      "maxTimeoutSeconds"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "required": [
+   "x402Version",
+   "accepts"
+  ],
+  "additionalProperties": false
+ },
+ "balance200": {
+  "type": "object",
+  "properties": {
+   "success": {
+    "type": "boolean",
+    "enum": [
+     true
+    ]
+   },
+   "data": {
+    "type": "object",
+    "properties": {
+     "walletAddress": {
+      "type": "string"
+     },
+     "balanceUsd": {
+      "type": "number"
+     },
+     "canConsume": {
+      "type": "boolean"
+     },
+     "minimumTopUpUsd": {
+      "type": "number"
+     },
+     "suggestedTopUpUsd": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "walletAddress",
+     "balanceUsd",
+     "canConsume",
+     "minimumTopUpUsd",
+     "suggestedTopUpUsd"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "required": [
+   "success",
+   "data"
+  ],
+  "additionalProperties": false
+ },
+ "balance401": {
+  "$ref": "#/$defs/X402SignInError"
+ },
+ "chat200": {
+  "type": "object",
+  "properties": {
+   "choices": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "finish_reason": {
+       "type": "string",
+       "enum": [
+        "stop",
+        "length",
+        "tool_calls",
+        "content_filter"
+       ]
+      },
+      "index": {
+       "type": "integer"
+      },
+      "logprobs": {
+       "type": "object",
+       "nullable": true,
+       "properties": {
+        "bytes": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        },
+        "logprob": {
+         "type": "number"
+        },
+        "token": {
+         "type": "string"
+        },
+        "top_logprobs": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "bytes": {
+            "type": "array",
+            "items": {
+             "type": "number"
+            }
+           },
+           "logprob": {
+            "type": "number"
+           },
+           "token": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "logprob",
+           "token"
+          ]
+         }
+        }
+       },
+       "required": [
+        "logprob",
+        "token"
+       ]
+      },
+      "message": {
+       "anyOf": [
+        {
+         "type": "object",
+         "properties": {
+          "cache_control": {
+           "type": "object",
+           "properties": {
+            "ttl": {
+             "type": "string"
+            },
+            "type": {
+             "type": "string",
+             "enum": [
+              "ephemeral"
+             ]
+            }
+           },
+           "required": [
+            "type"
+           ],
+           "title": "Cache Control"
+          },
+          "content": {
+           "anyOf": [
+            {
+             "type": "string",
+             "title": "String"
+            },
+            {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "cache_control": {
+                "type": "object",
+                "properties": {
+                 "ttl": {
+                  "type": "string"
+                 },
+                 "type": {
+                  "type": "string",
+                  "enum": [
+                   "ephemeral"
+                  ]
+                 }
+                },
+                "required": [
+                 "type"
+                ],
+                "title": "Cache Control"
+               },
+               "text": {
+                "type": "string",
+                "minLength": 1,
+                "title": "Text Content Object"
+               },
+               "type": {
+                "type": "string",
+                "enum": [
+                 "text"
+                ],
+                "title": "Text Content String"
+               }
+              },
+              "required": [
+               "text",
+               "type"
+              ],
+              "title": "text"
+             },
+             "title": "Objects"
+            },
+            {
+             "anyOf": [
+              {
+               "title": "null"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            }
+           ]
+          },
+          "extra_content": {
+           "type": "object",
+           "nullable": true,
+           "properties": {
+            "google": {
+             "type": "object",
+             "nullable": true,
+             "properties": {
+              "thought_signature": {
+               "type": "string",
+               "nullable": true
+              }
+             }
+            }
+           }
+          },
+          "name": {
+           "type": "string",
+           "nullable": true
+          },
+          "reasoning_content": {
+           "type": "string",
+           "nullable": true
+          },
+          "reasoning_details": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "data": {
+              "type": "string"
+             },
+             "format": {
+              "type": "string"
+             },
+             "id": {
+              "type": "string"
+             },
+             "index": {
+              "type": "number"
+             },
+             "text": {
+              "type": "string"
+             },
+             "type": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "type"
+            ]
+           }
+          },
+          "role": {
+           "type": "string",
+           "enum": [
+            "assistant"
+           ]
+          },
+          "thought_signature": {
+           "type": "string",
+           "nullable": true
+          },
+          "tool_calls": {
+           "type": "array",
+           "nullable": true,
+           "items": {
+            "anyOf": [
+             {},
+             {
+              "type": "null"
+             }
+            ]
+           }
+          }
+         },
+         "required": [
+          "role"
+         ],
+         "title": "Assistant Message"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "cache_control": {
+           "type": "object",
+           "properties": {
+            "ttl": {
+             "type": "string"
+            },
+            "type": {
+             "type": "string",
+             "enum": [
+              "ephemeral"
+             ]
+            }
+           },
+           "required": [
+            "type"
+           ],
+           "title": "Cache Control"
+          },
+          "content": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string",
+           "nullable": true
+          },
+          "reasoning_content": {
+           "type": "string",
+           "nullable": true
+          },
+          "role": {
+           "type": "string",
+           "enum": [
+            "tool"
+           ]
+          },
+          "tool_call_id": {
+           "type": "string"
+          },
+          "tool_calls": {
+           "type": "array",
+           "nullable": true,
+           "items": {
+            "anyOf": [
+             {},
+             {
+              "type": "null"
+             }
+            ]
+           }
+          }
+         },
+         "required": [
+          "content",
+          "role",
+          "tool_call_id"
+         ],
+         "title": "Tool Message"
+        }
+       ]
+      },
+      "stop_reason": {
+       "type": "string",
+       "nullable": true,
+       "enum": [
+        "stop",
+        "length"
+       ]
+      }
+     },
+     "required": [
+      "finish_reason",
+      "index",
+      "logprobs",
+      "message"
+     ]
+    }
+   },
+   "created": {
+    "type": "integer"
+   },
+   "cost": {
+    "type": "object",
+    "properties": {
+     "diem": {
+      "type": "number",
+      "minimum": 0
+     },
+     "usd": {
+      "type": "number",
+      "minimum": 0
+     }
+    },
+    "required": [
+     "diem",
+     "usd"
+    ]
+   },
+   "id": {
+    "type": "string"
+   },
+   "model": {
+    "type": "string"
+   },
+   "object": {
+    "type": "string",
+    "enum": [
+     "chat.completion"
+    ]
+   },
+   "prompt_logprobs": {
+    "anyOf": [
+     {
+      "anyOf": [
+       {
+        "title": "null"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     {
+      "type": "object",
+      "additionalProperties": {
+       "anyOf": [
+        {},
+        {
+         "type": "null"
+        }
+       ]
+      }
+     },
+     {
+      "anyOf": [
+       {
+        "title": "null"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    ]
+   },
+   "usage": {
+    "type": "object",
+    "properties": {
+     "completion_tokens": {
+      "type": "integer"
+     },
+     "completion_tokens_details": {
+      "type": "object",
+      "nullable": true,
+      "properties": {
+       "reasoning_tokens": {
+        "type": "integer"
+       }
+      }
+     },
+     "prompt_tokens": {
+      "type": "integer"
+     },
+     "prompt_tokens_details": {
+      "type": "object",
+      "nullable": true,
+      "properties": {
+       "cached_tokens": {
+        "type": "integer"
+       },
+       "cache_creation_input_tokens": {
+        "type": "integer"
+       },
+       "cache_write_tokens": {
+        "type": "integer"
+       },
+       "cache_creation_5m_input_tokens": {
+        "type": "integer"
+       },
+       "cache_creation_1h_input_tokens": {
+        "type": "integer"
+       }
+      }
+     },
+     "total_tokens": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "completion_tokens",
+     "prompt_tokens",
+     "total_tokens"
+    ]
+   },
+   "venice_parameters": {
+    "type": "object",
+    "properties": {
+     "enable_e2ee": {
+      "type": "boolean"
+     },
+     "enable_web_search": {
+      "type": "string",
+      "enum": [
+       "auto",
+       "off",
+       "on"
+      ]
+     },
+     "web_search_provider": {
+      "type": "string",
+      "enum": [
+       "brave",
+       "exa"
+      ]
+     },
+     "enable_web_citations": {
+      "type": "boolean"
+     },
+     "enable_web_scraping": {
+      "type": "boolean"
+     },
+     "include_venice_system_prompt": {
+      "type": "boolean"
+     },
+     "include_search_results_in_stream": {
+      "type": "boolean"
+     },
+     "return_search_results_as_documents": {
+      "type": "boolean"
+     },
+     "character_slug": {
+      "type": "string"
+     },
+     "strip_thinking_response": {
+      "type": "boolean"
+     },
+     "disable_thinking": {
+      "type": "boolean"
+     },
+     "web_search_citations": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "content": {
+         "type": "string"
+        },
+        "date": {
+         "type": "string"
+        },
+        "title": {
+         "type": "string"
+        },
+        "url": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "title",
+        "url"
+       ]
+      }
+     }
+    },
+    "required": [
+     "enable_e2ee",
+     "enable_web_search",
+     "enable_web_citations",
+     "enable_web_scraping",
+     "include_venice_system_prompt",
+     "include_search_results_in_stream",
+     "return_search_results_as_documents",
+     "strip_thinking_response",
+     "disable_thinking"
+    ]
+   }
+  },
+  "required": [
+   "created",
+   "id",
+   "model",
+   "object",
+   "usage"
+  ]
+ },
+ "$defs": {
+  "X402SignInError": {
+   "type": "object",
+   "properties": {
+    "error": {
+     "type": "string"
+    },
+    "code": {
+     "type": "string"
+    },
+    "invalidReason": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "error",
+    "code"
+   ],
+   "additionalProperties": false
+  }
+ }
+}
